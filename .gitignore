@@ -1,0 +1,48 @@
+# --- Python -------------------------------------------------------------------
+__pycache__/
+*.py[cod]
+*$py.class
+.Python
+.venv/
+venv/
+env/
+.ipynb_checkpoints/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# --- Jupyter ------------------------------------------------------------------
+*.nbconvert.ipynb
+profile_default/
+ipython_config.py
+
+# --- Project artifacts --------------------------------------------------------
+# Heavy trained-agent weights exceed GitHub's single-file limit (100 MB).
+# Re-run notebooks/02_market_making_agent.ipynb (Stage 2) to regenerate them.
+artifacts/trained_agents/*.pkl
+artifacts/checkpoints/final_model/*.pkl
+# Keep the small GA result + WFV fold summary that *are* committed:
+!artifacts/trained_agents/ga_ext_result_*.pkl
+!artifacts/checkpoints/ga_wfv/*.pkl
+!artifacts/checkpoints/wfv_folds/*.pkl
+
+# Raw Databento CSV (~12.8 GB) — never commit it.
+extra*/extra*data/*.csv
+Data/*.csv
+*.csv.gz
+
+# Generated runtime figures (these are reproduced on every full notebook run).
+# We commit the curated versions under docs/images/ — the runtime copies live
+# at the repo root.
+/oos_fullday_*.png
+
+# --- OS ----------------------------------------------------------------------
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# --- Editors / IDEs ----------------------------------------------------------
+.idea/
+.vscode/
+*.swp
+*.swo
